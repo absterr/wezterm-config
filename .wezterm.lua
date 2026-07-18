@@ -12,22 +12,9 @@ config.default_domain = 'WSL:Ubuntu'
 
 
 ----------------------------------------------------------------------
--- WSL DOMAINS -- Overrides default_cwd so WSL tabs start in Linux
-----------------------------------------------------------------------
-local wsl_domains = wezterm.default_wsl_domains()
-for _, dom in ipairs(wsl_domains) do
-  if dom.name == 'WSL:Ubuntu' then
-    dom.default_cwd = '/home/absterr'
-  elseif dom.name == 'WSL:archlinux' then
-    dom.default_cwd = '/home/absterr'
-  end
-end
-config.wsl_domains = wsl_domains
-
-
-----------------------------------------------------------------------
 -- LAUNCHER MENU ENTRIES
 ----------------------------------------------------------------------
+
 config.launch_menu = {
   {
     label = 'PowerShell',
@@ -52,8 +39,9 @@ config.launch_menu = {
 }
 
 ----------------------------------------------------------------------
--- Split config (Keybinds and appearance)
+-- SPLIT CONFIG (keybinds and appearance)
 ----------------------------------------------------------------------
+
 require('appearance')(config)
 require('keybinds')(config)
 
